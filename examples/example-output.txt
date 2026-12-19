@@ -1,0 +1,35 @@
+BEFORE hardening (fresh Friendbot account)
+Qovenant Stellar Exposure Checker (read-only)
+Network : testnet
+Account : GDPOMBWEZEXKALNMEK276KQS6DE5HMS2XDO267GHHLOQ7LHMY3ODYLIZ
+Exists  : yes
+XLM balance        : 10000.0000000
+Trustlines         : 0
+Master key weight  : 1
+Thresholds L/M/H   : 0/0/0
+Signers            : 1
+Home domain        : (none)
+Flags              : {'auth_required': False, 'auth_revocable': False, 'auth_immutable': False, 'auth_clawback_enabled': False}
+Risk score: 20/100 (medium)
+Findings:
+  [MEDIUM   +15] single_key_controls_account: Single master key (weight 1, high threshold 0) controls this account alone. One leaked secret key = full account takeover. Consider a hardware-backed signer or multisig for accounts holding real value.
+  [LOW      + 5] default_thresholds_zero: Thresholds are the default 0/0/0. With one master key this is normal for a new account, but it gives no separation between payment and signer-change authority; set explicit thresholds before adding signers or holding value.
+Note: exposure report only, not an audit. Never enter a secret key anywhere to 'fix' a finding.
+
+AFTER set_options tx aa99ee9481307c8d33a3e532a45d9481076cde1e8e6dee17951f5fb67298e5a5
+Qovenant Stellar Exposure Checker (read-only)
+Network : testnet
+Account : GDPOMBWEZEXKALNMEK276KQS6DE5HMS2XDO267GHHLOQ7LHMY3ODYLIZ
+Exists  : yes
+XLM balance        : 9999.9999900
+Trustlines         : 0
+Master key weight  : 1
+Thresholds L/M/H   : 1/2/2
+Signers            : 2
+Home domain        : (none)
+Flags              : {'auth_required': False, 'auth_revocable': False, 'auth_immutable': False, 'auth_clawback_enabled': False}
+Risk score: 2/100 (low)
+Findings:
+  [INFO     + 2] extra_signer_present: Extra signer GCN66SPQUUBIQ6GIG67QQGBTCGHI4IVK2DJIAW25S6HMJNTKV6YVCS6G (weight 1, type ed25519_public_key) is configured. Confirm you still control / trust this signer.
+  [INFO     + 0] multisig_thresholds_sane: Thresholds increase low <= medium <= high and no single master key meets the high threshold: multisig shape looks sane.
+Note: exposure report only, not an audit. Never enter a secret key anywhere to 'fix' a finding.
